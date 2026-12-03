@@ -1,398 +1,388 @@
-<!DOCTYPE HTML>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mehmet Saygın Seyfioğlu · Senior Applied Scientist, Amazon</title>
+  <meta name="description" content="Mehmet Saygın Seyfioğlu is a Senior Applied Scientist at Amazon working on diffusion models, post-training and virtual try-on. PhD, University of Washington.">
+  <meta name="author" content="Mehmet Saygın Seyfioğlu">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://mehmetsayginseyfioglu.github.io/">
 
+  <!-- Social preview: Open Graph + Twitter card (image URLs must be absolute) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mehmetsayginseyfioglu.github.io/">
+  <meta property="og:site_name" content="Mehmet Saygın Seyfioğlu">
+  <meta property="og:title" content="Mehmet Saygın Seyfioğlu · Senior Applied Scientist, Amazon">
+  <meta property="og:description" content="Senior Applied Scientist at Amazon working on diffusion models, post-training and virtual try-on. PhD, University of Washington.">
+  <meta property="og:image" content="https://mehmetsayginseyfioglu.github.io/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Mehmet Saygın Seyfioğlu, Senior Applied Scientist, Amazon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mehmet Saygın Seyfioğlu · Senior Applied Scientist, Amazon">
+  <meta name="twitter:description" content="Senior Applied Scientist at Amazon working on diffusion models, post-training and virtual try-on. PhD, University of Washington.">
+  <meta name="twitter:image" content="https://mehmetsayginseyfioglu.github.io/images/og.jpg">
+  <meta name="twitter:image:alt" content="Mehmet Saygın Seyfioğlu, Senior Applied Scientist, Amazon">
 
-  <title>Mehmet Saygin Seyfioglu</title>
-  
-  <script>
-    function toggleDropdown() {
-        const container = document.querySelector('.dropdown-container');
-        container.classList.toggle('active');
+  <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mehmet Saygın Seyfioğlu",
+      "jobTitle": "Senior Applied Scientist",
+      "worksFor": { "@type": "Organization", "name": "Amazon" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Washington" },
+      "url": "https://mehmetsayginseyfioglu.github.io/",
+      "image": "https://mehmetsayginseyfioglu.github.io/images/saygin.png",
+      "sameAs": [
+        "https://scholar.google.com/citations?user=65TuoYUAAAAJ&hl=en",
+        "https://github.com/aldraus",
+        "https://twitter.com/mehsaygin",
+        "https://www.linkedin.com/in/mehmet-saygin-seyfioglu-883811106"
+      ]
     }
   </script>
-  
-  <style>
-    /* Base styles for the container */
-    .dropdown-container {
-        position: relative;
-        width: 100%;
-        max-width: 600px; /* or any desired max-width */
-        margin: 20px auto;
-    }
 
-    /* The hidden content */
-    .dropdown-content {
-        display: none;
-        width: 100%;
-        border-top: 1px solid #aaa;
-    }
+  <!-- Theme: apply a saved choice before first paint (no flash). Without one, the OS setting decides
+       (prefers-color-scheme in stylesheet.css). Only 'light' or 'dark' is accepted from storage.
+       The "js" class lets stylesheet.css show the theme toggle and reserve the avatar controls' space
+       only when scripts run. -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      // Figure variant under the photo (?fig=map or the default 3-D landscape), set before first paint so the
+      // reserved figure height is right from the start; assets/site.js does the rest.
+      try {
+        document.documentElement.setAttribute('data-fig', new URLSearchParams(location.search).get('fig') === 'map' ? 'map' : 'landscape');
+      } catch (e) { document.documentElement.setAttribute('data-fig', 'landscape'); }
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) { /* storage unavailable: keep following the OS setting */ }
+    })();
+  </script>
 
-    /* The button with a downward arrow */
-    .dropdown-button {
-        display: inline-block;
-        background-color: transparent;
-        border: none;
-        font-size: 24px;
-        cursor: pointer;
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-    }
+  <!-- Google Analytics (G-QD8M9QXJ3S). Loads only on the production hostname, so local previews are not counted. -->
+  <script>
+    (function () {
+      if (location.hostname !== 'mehmetsayginseyfioglu.github.io') return;
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-QD8M9QXJ3S';
+      document.head.appendChild(tag);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-QD8M9QXJ3S');
+    })();
+  </script>
 
-    /* Display content when container is active */
-    .dropdown-container.active .dropdown-content {
-        display: block;
-    }
-  </style>
-
-  <meta name="author" content="Jon Barron">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-  <link rel="icon" type="image/png" href="images/seal_icon.png">
+  <!-- Fonts: JetBrains Mono, self-hosted in assets/fonts (OFL, see assets/fonts/OFL.txt) and declared at the
+       top of stylesheet.css. Each preload href must match its url() there exactly. -->
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The diffusion avatar (assets/dz/, see the README): its CSS loads before stylesheet.css so the page's rules win.
+       site.js runs first so its dz:start / dz:settle listeners (which hold and restart the outline morph) exist before
+       the component dispatches anything. Both scripts are deferred. -->
+  <link rel="stylesheet" href="assets/dz/diffusion-avatar.css?v=4">
+  <link rel="stylesheet" href="stylesheet.css?v=9">
+  <script src="assets/site.js?v=6" defer></script>
+  <script src="assets/dz/diffusion-avatar.js?v=4" defer></script>
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QD8M9QXJ3S"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-QD8M9QXJ3S');
-</script>
 <body>
-  <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-    <tr style="padding:0px">
-      <td style="padding:0px">
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr style="padding:0px">
-            <td style="padding:2.5%;width:63%;vertical-align:middle">
-              <p style="text-align:center">
-                <name>Mehmet Saygin Seyfioglu</name>
-              </p>
+  <!-- Icons: Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0) Copyright 2024 Fonticons, Inc. -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+    <symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol>
+    <symbol id="i-file-lines" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></symbol>
+    <symbol id="i-google-scholar" viewBox="0 0 512 512"><path d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
+    <symbol id="i-x-twitter" viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></symbol>
+    <symbol id="i-linkedin-in" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol>
+    <symbol id="i-award" viewBox="0 0 384 512"><path d="M173.8 5.5c11-7.3 25.4-7.3 36.4 0L228 17.2c6 3.9 13 5.8 20.1 5.4l21.3-1.3c13.2-.8 25.6 6.4 31.5 18.2l9.6 19.1c3.2 6.4 8.4 11.5 14.7 14.7L344.5 83c11.8 5.9 19 18.3 18.2 31.5l-1.3 21.3c-.4 7.1 1.5 14.2 5.4 20.1l11.8 17.8c7.3 11 7.3 25.4 0 36.4L366.8 228c-3.9 6-5.8 13-5.4 20.1l1.3 21.3c.8 13.2-6.4 25.6-18.2 31.5l-19.1 9.6c-6.4 3.2-11.5 8.4-14.7 14.7L301 344.5c-5.9 11.8-18.3 19-31.5 18.2l-21.3-1.3c-7.1-.4-14.2 1.5-20.1 5.4l-17.8 11.8c-11 7.3-25.4 7.3-36.4 0L156 366.8c-6-3.9-13-5.8-20.1-5.4l-21.3 1.3c-13.2 .8-25.6-6.4-31.5-18.2l-9.6-19.1c-3.2-6.4-8.4-11.5-14.7-14.7L39.5 301c-11.8-5.9-19-18.3-18.2-31.5l1.3-21.3c.4-7.1-1.5-14.2-5.4-20.1L5.5 210.2c-7.3-11-7.3-25.4 0-36.4L17.2 156c3.9-6 5.8-13 5.4-20.1l-1.3-21.3c-.8-13.2 6.4-25.6 18.2-31.5l19.1-9.6C65 70.2 70.2 65 73.4 58.6L83 39.5c5.9-11.8 18.3-19 31.5-18.2l21.3 1.3c7.1 .4 14.2-1.5 20.1-5.4L173.8 5.5zM272 192a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM1.3 441.8L44.4 339.3c.2 .1 .3 .2 .4 .4l9.6 19.1c11.7 23.2 36 37.3 62 35.8l21.3-1.3c.2 0 .5 0 .7 .2l17.8 11.8c5.1 3.3 10.5 5.9 16.1 7.7l-37.6 89.3c-2.3 5.5-7.4 9.2-13.3 9.7s-11.6-2.2-14.8-7.2L74.4 455.5l-56.1 8.3c-5.7 .8-11.4-1.5-15-6s-4.3-10.7-2.1-16zm248 60.4L211.7 413c5.6-1.8 11-4.3 16.1-7.7l17.8-11.8c.2-.1 .4-.2 .7-.2l21.3 1.3c26 1.5 50.3-12.6 62-35.8l9.6-19.1c.1-.2 .2-.3 .4-.4l43.2 102.5c2.2 5.3 1.4 11.4-2.1 16s-9.3 6.9-15 6l-56.1-8.3-32.2 49.2c-3.2 5-8.9 7.7-14.8 7.2s-11-4.3-13.3-9.7z"/></symbol>
+  </svg>
 
-              <p style="text-align:center">
-                <a href="data/saygin_resume.pdf">CV</a> &nbsp|&nbsp
-                <a href="https://scholar.google.com.tr/citations?user=65TuoYUAAAAJ&hl=en">Google Scholar</a> &nbsp|&nbsp
-                <a href="https://github.com/aldraus">GitHub</a>&nbsp|&nbsp
-                <a href="https://twitter.com/mehsaygin">Twitter</a>&nbsp|&nbsp
-                <a href="https://www.linkedin.com/in/mehmet-saygin-seyfioglu-883811106">LinkedIn</a>&nbsp
-              </p>
+  <!-- Avatar outline: an organic shape in objectBoundingBox units (0..1 of the avatar box). It clips the
+       photo and any <canvas> the avatar component adds. site.js plays one slow 32 s pass of the
+       morph on load and again after each run settles (never under prefers-reduced-motion) and holds it while
+       a diffusion run is on screen (dz:start until dz:settle). The first and last keyframes are the base
+       shape, so every pass comes to rest on it and an idle page stops repainting; restart="whenNotActive"
+       lets a settle during a pass continue that pass instead of snapping back. Without JavaScript the
+       outline simply stays still. -->
+  <svg class="dz-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="amoeba" clipPathUnits="objectBoundingBox">
+        <path d="M0.355,0.073 Q0.538,0.012 0.766,0.048 Q0.995,0.084 0.881,0.268 Q0.766,0.452 0.915,0.626 Q1.063,0.8 0.829,0.902 Q0.595,1.004 0.366,0.943 Q0.138,0.882 0.063,0.687 Q-0.011,0.493 0.081,0.314 Q0.172,0.135 0.355,0.073 Z">
+          <animate id="amoeba-morph" attributeName="d" begin="indefinite" dur="32s" restart="whenNotActive"
+            calcMode="spline" keyTimes="0;0.25;0.5;0.75;1"
+            keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+            values="M0.355,0.073 Q0.538,0.012 0.766,0.048 Q0.995,0.084 0.881,0.268 Q0.766,0.452 0.915,0.626 Q1.063,0.8 0.829,0.902 Q0.595,1.004 0.366,0.943 Q0.138,0.882 0.063,0.687 Q-0.011,0.493 0.081,0.314 Q0.172,0.135 0.355,0.073 Z;
+                    M0.395,0.058 Q0.583,0.002 0.806,0.068 Q1.029,0.135 0.921,0.314 Q0.812,0.493 0.921,0.672 Q1.029,0.851 0.783,0.922 Q0.538,0.994 0.321,0.922 Q0.103,0.851 0.058,0.651 Q0.012,0.452 0.109,0.283 Q0.206,0.114 0.395,0.058 Z;
+                    M0.326,0.094 Q0.503,0.022 0.738,0.043 Q0.972,0.063 0.852,0.242 Q0.732,0.421 0.903,0.59 Q1.075,0.759 0.852,0.887 Q0.629,1.015 0.395,0.963 Q0.161,0.912 0.069,0.723 Q-0.022,0.534 0.063,0.35 Q0.149,0.165 0.326,0.094 Z;
+                    M0.378,0.058 Q0.561,-0.008 0.789,0.048 Q1.018,0.104 0.903,0.288 Q0.789,0.472 0.915,0.646 Q1.041,0.82 0.806,0.902 Q0.572,0.984 0.343,0.928 Q0.115,0.871 0.058,0.672 Q0.001,0.472 0.098,0.298 Q0.195,0.125 0.378,0.058 Z;
+                    M0.355,0.073 Q0.538,0.012 0.766,0.048 Q0.995,0.084 0.881,0.268 Q0.766,0.452 0.915,0.626 Q1.063,0.8 0.829,0.902 Q0.595,1.004 0.366,0.943 Q0.138,0.882 0.063,0.687 Q-0.011,0.493 0.081,0.314 Q0.172,0.135 0.355,0.073 Z"/>
+        </path>
+      </clipPath>
+    </defs>
+  </svg>
 
-             <p>
-I recently completed my PhD at the <a href='https://grail.cs.washington.edu/people/'>Graphics and Imaging Laboratory</a> at the <a href='https://www.cs.washington.edu/'>University of Washington, Seattle</a>, where I worked with <a href='https://scholar.google.com/citations?user=nBwaXUsAAAAJ&hl=en'>Prof. Linda Shapiro</a> and <a href='https://scholar.google.com.tr/citations?user=IcqahyAAAAAJ&hl=en'>Prof. Ranjay Krishna</a>. My research, situated at the intersection of vision and language, spans areas such as visual instruction tuning, self-supervised learning, and diffusion models. My work was supported by the <a href='https://us.fulbrightonline.org/'>Fulbright Fellowship</a> (2019-2021), the <a href='https://gibhs.psychiatry.uw.edu/'>Garvey Institute</a> (2021-2022) and <a href='https://www.microsoft.com/en-us/research/project/afmr-cognition-and-societal-benefits/'>Microsoft</a> (2023-2024).
-</p>
-<p>
-I’m currently an Applied Scientist at Amazon, where I lead the research on Amazon’s first production-ready <a href="https://nova.amazon.com/imagegeneration" target="_blank" rel="noopener noreferrer">virtual try-on model</a>, focusing on image conditioned diffusion models.
+  <a class="skip" href="#main">Skip to content</a>
 
- Previously, I completed multiple research internships at Google and Amazon during the summers of 2020-2024, where I worked on a range of projects, from self-supervised learning to diffusion models. Prior to my PhD, I worked at a <a href='https://www.stm.com.tr/en'>tech company</a> in Turkey for two years as a machine learning researcher on various projects on vision and language.
-</p>
-<p>
+  <div class="wrap">
 
-              
+    <header class="top">
+      <button class="toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme">
+        <svg class="i-moon" width="13" height="17" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="i-sun" width="16" height="16" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </header>
 
-               
-</p>
-              mehmetsayginseyfioglu[at]gmail[dot]com
-          </p>
+    <main id="main">
 
-              
-            </td>
-            <td style="padding:2.5%;width:40%;max-width:40%">
-              <a href="images/JonBarron.jpg"><img style="width:100%;max-width:100%" alt="profile photo" src="images/saygin.png" class="hoverZoomLink"></a>
-            </td>
-          </tr>
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <heading>Research</heading>
-              <p>
-                My research interests revolve around self-supervised learning at the intersection of vision and language, visual instruction tuning, and generative diffusion models.
+      <!-- HEADER -->
+      <section class="head" aria-label="About">
+        <!-- Diffusion avatar v3 (assets/dz/, README "The avatar"): points flow from a noise cloud into the photo;
+             the slider runs left (noise, t = 1000) to right (photo, t = 0).
+             More images for "sample": add data-srcs="images/a.jpg images/b.jpg" to the .dz-avatar below
+             (space-separated, same-origin relative paths, at most 8; anything with a scheme or a leading // is
+             ignored). Each press then flows fresh noise into the next image (photo, a, b, photo, ...); they load
+             on the first press and are centre-cropped to the avatar.
+             Previous look (v2 pixel noise, same controls): change data-mode="particles" to data-mode="pixels". -->
+        <figure class="dz-figure">
+          <div class="dz-avatar" data-src="images/saygin.png" data-srcs="images/saygin2.jpg" data-thumbs="images/thumbs/saygin2.jpg" data-mode="pixels">
+            <img src="images/saygin.png" alt="Mehmet Saygın Seyfioğlu" width="400" height="400">
+          </div>
+          <div class="dz-controls" hidden>
+            <div class="dz-landscape" aria-hidden="true"></div>
+            <button type="button" class="dz-play" aria-label="sample the photo from noise">sample</button>
+            <input class="dz-slider" type="range" min="0" max="1000" step="1" value="1000" aria-label="Denoising progress: left = noise, right = photo" aria-valuetext="t = 0">
+            <output class="dz-t" aria-live="off">t = 0</output>
+          </div>
+        </figure>
 
-              </p>
-            </td>
-          </tr>
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          
-<tr>
-    <td style="padding:20px;width:25%;vertical-align:middle">
-      <img src="images/pathfinder.png" alt="pathfinder" width="220" height="160">
-    </td>
-    <td width="75%" valign="middle">
-      <a href="https://arxiv.org/pdf/2502.08916#">
-        <papertitle>PathFinder: A Multi-Modal Multi-Agent System for Medical Diagnostic Decision-Making Applied to Histopathology</papertitle>
-      </a>
-      <br>
-      <strong>Mehmet Saygin Seyfioglu*, Fatemeh Ghezloo*, Rustin Soraki*, Wisdom O. Ikezogwo*, Beibin Li*, Tejoram Vivekanandan, Joann G. Elmore, Ranjay Krishna, Linda Shapiro</strong>
-      <br>
-      <em>ICCV</em> 2025
-      <div>
-        <strong><a href="#" target="_blank" onclick="event.preventDefault()">[Code Coming Soon]</a></strong>
-        &nbsp;
-        <strong><a href="https://pathfinder-dx.github.io/#" target="_blank">[Website]</a></strong>
+        <div class="info">
+          <h1>Mehmet Saygın Seyfioğlu</h1>
+          <p class="bio">I am a Senior Applied Scientist at Amazon, where I lead the science behind <strong>Amazon&nbsp;VTO</strong>, the generative model that lets shoppers virtually try on apparel in the Amazon Shopping app. I received my PhD from the <a href="https://www.washington.edu/">University of Washington</a> in 2024 as a <a href="https://us.fulbrightonline.org/">Fulbright Fellow</a>, advised by <a href="https://www.ranjaykrishna.com/">Ranjay Krishna</a> and <a href="https://homes.cs.washington.edu/~shapiro/">Linda Shapiro</a>.</p>
+          <p class="status">Seattle, WA</p>
+          <ul class="icons" aria-label="Contact and profiles">
+            <li><a href="mailto:mehmetsayginseyfioglu@gmail.com" title="Email" aria-label="Email"><svg width="22" height="22" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-envelope"/></svg></a></li>
+            <li><a href="data/saygin_resume.pdf" title="CV (PDF)" aria-label="CV (PDF)"><svg width="17" height="22" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-file-lines"/></svg></a></li>
+            <li><a href="https://scholar.google.com/citations?user=65TuoYUAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar"><svg width="22" height="22" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-google-scholar"/></svg></a></li>
+            <li><a href="https://github.com/aldraus" title="GitHub" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 496 512" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+            <li><a href="https://twitter.com/mehsaygin" title="X (Twitter)" aria-label="X (Twitter)"><svg width="20" height="20" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-x-twitter"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/mehmet-saygin-seyfioglu-883811106" title="LinkedIn" aria-label="LinkedIn"><svg width="20" height="22" viewBox="0 0 448 512" aria-hidden="true"><use href="#i-linkedin-in"/></svg></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- RESEARCH (shaded panel; leading text, no heading, like the reference design) -->
+      <section class="direction" aria-label="Research">
+        <p>I work across the <strong>full generative-model stack</strong>: data curation, base-model training, post-training, distillation, and evaluation. Most of my work is on <strong>diffusion models for virtual try-on</strong>, which shows shoppers how clothes would look on them. Lately I have focused on <strong>reinforcement learning and preference optimization</strong> for diffusion models, and on <strong>distillation</strong> to make them scalable and feasible to deploy. I also work on <strong>post-training for large language models</strong>, from alignment dynamics to sparse supervision for reasoning. During my PhD, I built vision–language datasets, models, and multi-agent systems for computational pathology.</p>
+      </section>
+
+      <!-- PUBLICATIONS + RAIL (news, experience, awards & patents, teaching, service) -->
+      <h2 id="pubs">selected publications</h2>
+      <div class="split">
+        <div class="works">
+          <ol class="pubs">
+            <li class="pub">
+              <img class="thumb" src="images/thumbs/rubrics.jpg" alt="" width="360" height="270" loading="lazy" decoding="async">
+              <div class="txt">
+                <div class="t"><a href="https://arxiv.org/abs/2603.05659">When Rubrics Fail: Error Enumeration as Reward in Reference-Free RL Post-Training for Virtual Try-On</a></div>
+                <div class="a">W. O. Ikezogwo, <b>M. S. Seyfioglu</b>, R. Krishna, K. Bouyarmane</div>
+                <div class="v">ECCV 2026 <span class="badge"><svg class="aw" width="9" height="12" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-award"/></svg> Oral</span> <span class="vnote">[awarded to top 0.5% of submissions]</span></div>
+                <div class="l"><a href="https://arxiv.org/abs/2603.05659">arxiv</a><a href="https://arxiv.org/pdf/2603.05659">pdf</a></div>
+              </div>
+            </li>
+            <li class="pub">
+              <img class="thumb" src="images/thumbs/margin.jpg?v=2" alt="" width="360" height="270" loading="lazy" decoding="async">
+              <div class="txt">
+                <div class="t"><a href="https://arxiv.org/abs/2611.21766">Margin Dynamics for Large Language Model Alignment</a></div>
+                <div class="a">X. Xu, <b>M. S. Seyfioglu</b>, K. Bouyarmane</div>
+                <div class="v">NeurIPS 2026</div>
+                <div class="l"><a href="https://arxiv.org/abs/2611.21766">arxiv</a><a href="https://arxiv.org/pdf/2611.21766">pdf</a></div>
+              </div>
+            </li>
+            <li class="pub">
+              <img class="thumb" src="images/thumbs/sparse.jpg?v=2" alt="" width="360" height="270" loading="lazy" decoding="async">
+              <div class="txt">
+                <div class="t"><a href="https://arxiv.org/abs/2609.04565">Extremely Sparse Supervision Incentivizes Reasoning Ability</a></div>
+                <div class="a">Z. Liu, X. Xu, <b>M. S. Seyfioglu</b>, P. Xu, K. Bouyarmane</div>
+                <div class="v">arXiv 2026</div>
+                <div class="l"><a href="https://arxiv.org/abs/2609.04565">arxiv</a><a href="https://arxiv.org/pdf/2609.04565">pdf</a></div>
+              </div>
+            </li>
+            <li class="pub">
+              <img class="thumb" src="images/thumbs/pathfinder.jpg" alt="" width="360" height="270" loading="lazy" decoding="async">
+              <div class="txt">
+                <div class="t"><a href="https://arxiv.org/abs/2502.08916">PathFinder: A Multi-Modal Multi-Agent System for Medical Diagnostic Decision-Making Applied to Histopathology</a></div>
+                <div class="a"><b>M. S. Seyfioglu</b>*, F. Ghezloo*, R. Soraki*, W. O. Ikezogwo*, B. Li*, T. Vivekanandan, J. G. Elmore, R. Krishna, L. Shapiro</div>
+                <div class="v">ICCV 2025</div>
+                <div class="l"><a href="https://arxiv.org/abs/2502.08916">arxiv</a><a href="https://pathfinder-dx.github.io/">web</a></div>
+              </div>
+            </li>
+            <li class="pub">
+              <img class="thumb" src="images/thumbs/mednarratives.jpg" alt="" width="360" height="270" loading="lazy" decoding="async">
+              <div class="txt">
+                <div class="t"><a href="https://arxiv.org/abs/2501.04184">MedicalNarratives: Connecting Medical Vision and Language with Localized Narratives</a></div>
+                <div class="a">W. O. Ikezogwo*, K. M. Zhang*, <b>M. S. Seyfioglu</b>, F. Ghezloo, L. Shapiro, R. Krishna</div>
+                <div class="v">NeurIPS 2025</div>
+                <div class="l"><a href="https://arxiv.org/abs/2501.04184">arxiv</a><a href="https://medical-narratives.github.io/">web</a></div>
+              </div>
+            </li>
+            <li class="pub">
+              <img class="thumb" src="images/thumbs/dtc.jpg" alt="" width="360" height="270" loading="lazy" decoding="async">
+              <div class="txt">
+                <div class="t"><a href="https://arxiv.org/abs/2401.13795">Diffuse to Choose: Enriching Image Conditioned Inpainting in Latent Diffusion Models for Virtual Try-All</a></div>
+                <div class="a"><b>M. S. Seyfioglu</b>, K. Bouyarmane, S. Kumar, A. Tavanaei, I. B. Tutar</div>
+                <div class="v">arXiv 2024</div>
+                <div class="l"><a href="https://arxiv.org/abs/2401.13795">arxiv</a><a href="https://diffuse2choose.github.io/">web</a><a href="https://www.amazon.science/blog/virtual-try-all-visualizing-any-product-in-any-personal-setting">blog</a></div>
+              </div>
+            </li>
+            <li class="pub">
+              <img class="thumb" src="images/thumbs/quiltllava.jpg" alt="" width="360" height="270" loading="lazy" decoding="async">
+              <div class="txt">
+                <div class="t"><a href="https://arxiv.org/abs/2312.04746">Quilt-LLaVA: Visual Instruction Tuning by Extracting Localized Narratives from Open-Source Histopathology Videos</a></div>
+                <div class="a"><b>M. S. Seyfioglu</b>*, W. O. Ikezogwo*, F. Ghezloo*, R. Krishna, L. Shapiro</div>
+                <div class="v">CVPR 2024</div>
+                <div class="l"><a href="https://arxiv.org/abs/2312.04746">arxiv</a><a href="https://quilt-llava.github.io/">web</a><a href="https://github.com/aldraus/quilt-llava">code</a></div>
+              </div>
+            </li>
+            <li class="pub">
+              <img class="thumb" src="images/thumbs/quilt1m.jpg" alt="" width="360" height="270" loading="lazy" decoding="async">
+              <div class="txt">
+                <div class="t"><a href="https://arxiv.org/abs/2306.11207">Quilt-1M: One Million Image-Text Pairs for Histopathology</a></div>
+                <div class="a"><b>M. S. Seyfioglu</b>*, W. O. Ikezogwo*, F. Ghezloo*, D. Geva, F. S. Mohammed, P. K. Anand, R. Krishna, L. Shapiro</div>
+                <div class="v">NeurIPS 2023 <span class="badge"><svg class="aw" width="9" height="12" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-award"/></svg> Oral</span> <span class="vnote">[awarded to top 0.6% of submissions]</span></div>
+                <div class="l"><a href="https://arxiv.org/abs/2306.11207">arxiv</a><a href="https://quilt1m.github.io/">web</a><a href="https://github.com/wisdomikezogwo/quilt1m">code</a></div>
+              </div>
+            </li>
+            <li class="pub">
+              <img class="thumb" src="images/thumbs/dreampaint.jpg" alt="" width="360" height="270" loading="lazy" decoding="async">
+              <div class="txt">
+                <div class="t"><a href="https://arxiv.org/abs/2305.01257">DreamPaint: Few-Shot Inpainting of E-Commerce Items for Virtual Try-On without 3D Modeling</a></div>
+                <div class="a"><b>M. S. Seyfioglu</b>, K. Bouyarmane, S. Kumar, A. Tavanaei, I. B. Tutar</div>
+                <div class="v">arXiv 2023</div>
+                <div class="l"><a href="https://arxiv.org/abs/2305.01257">arxiv</a></div>
+              </div>
+            </li>
+            <li class="pub">
+              <img class="thumb" src="images/thumbs/bar.jpg" alt="" width="360" height="270" loading="lazy" decoding="async">
+              <div class="txt">
+                <div class="t"><a href="https://arxiv.org/abs/2207.04574">Brain-Aware Replacements for Supervised Contrastive Learning in Detection of Alzheimer’s Disease</a></div>
+                <div class="a"><b>M. S. Seyfioglu</b>, Z. Liu, P. Kamath, S. Gangolli, S. Wang, T. Grabowski, L. Shapiro</div>
+                <div class="v">MICCAI 2022</div>
+                <div class="l"><a href="https://arxiv.org/abs/2207.04574">arxiv</a><a href="https://drive.google.com/file/d/1rq7X-CMKfhevvApn5WxcYynOkBcpndSs/view">talk</a></div>
+              </div>
+            </li>
+            <li class="pub">
+              <img class="thumb" src="images/thumbs/mlim.jpg" alt="" width="360" height="270" loading="lazy" decoding="async">
+              <div class="txt">
+                <div class="t"><a href="https://arxiv.org/abs/2109.12178">MLIM: Vision-and-Language Model Pre-training with Masked Language and Image Modeling</a></div>
+                <div class="a"><b>M. S. Seyfioglu</b>*, T. Arici*, T. Neiman, Y. Xu, S. Tran, T. Chilimbi, B. Zeng, I. Tutar</div>
+                <div class="v">arXiv 2021</div>
+                <div class="l"><a href="https://arxiv.org/abs/2109.12178">arxiv</a></div>
+              </div>
+            </li>
+          </ol>
+          <p class="legend">* equal contribution</p>
+          <p class="see-all"><a href="https://scholar.google.com/citations?user=65TuoYUAAAAJ&amp;hl=en">See all publications on Google Scholar <span class="arw">→</span></a></p>
+          <p class="earlier">Earlier work: radar-based human activity recognition and NLP (e.g. NAACL 2019).</p>
+        </div>
+
+        <aside class="rail" aria-label="News, experience, awards, teaching and service">
+          <section class="news" aria-labelledby="news-h">
+            <h2 class="rail-h" id="news-h">news</h2>
+            <ul>
+              <li class="n"><span class="d">Nov 2026</span> — 3 papers submitted to <strong>CVPR 2027</strong></li>
+              <li class="n"><span class="d">Nov 2026</span> — <a href="https://arxiv.org/abs/2611.21766">Margin Dynamics</a> at <strong>NeurIPS 2026</strong></li>
+              <li class="n"><span class="d">2026</span> — two U.S. patents granted: <a href="https://patents.google.com/patent/US12718426B1/en">12,718,426</a> and <a href="https://patents.google.com/patent/US12664701B1/en">12,664,701</a></li>
+              <li class="n"><span class="d">Oct 2026</span> — <strong>Amazon VTO</strong> launched for apparel</li>
+              <li class="n"><span class="d">Sep 2026</span> — promoted to <strong>Senior Applied Scientist</strong>, under two years after joining Amazon</li>
+              <li class="n"><span class="d">Sep 2026</span> — <a href="https://arxiv.org/abs/2603.05659">When Rubrics Fail</a> at <strong>ECCV 2026</strong> <span class="badge"><svg class="aw" width="9" height="12" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-award"/></svg> Oral</span></li>
+              <li class="n"><span class="d">Sep 2026</span> — <a href="https://arxiv.org/abs/2609.04565">Sparse Supervision</a> on arXiv</li>
+              <li class="n"><span class="d">Jun 2026</span> — lead organizer, <a href="https://evgenfm2026.github.io/">EvGenFM</a> at <strong>CVPR</strong></li>
+              <li class="n"><span class="d">Jul 2025</span> — <a href="https://aws.amazon.com/blogs/aws/amazon-nova-canvas-update-virtual-try-on-and-style-options-now-available/">Nova Canvas Virtual Try-On</a> launched</li>
+              <li class="n"><span class="d">2025</span> — <a href="https://arxiv.org/abs/2502.08916">PathFinder</a> at <strong>ICCV 2025</strong></li>
+              <li class="n"><span class="d">2025</span> — <a href="https://arxiv.org/abs/2501.04184">MedicalNarratives</a> at <strong>NeurIPS 2025</strong></li>
+              <li class="n"><span class="d">Dec 2024</span> — Applied Scientist at Amazon</li>
+              <li class="n"><span class="d">Dec 2024</span> — completed my PhD at UW</li>
+              <li class="n"><span class="d">Nov 2024</span> — <a href="https://patents.google.com/patent/US12141236B1/en">U.S. Patent 12,141,236</a> granted</li>
+              <li class="n"><span class="d">Jun 2024</span> — Research Scientist Intern at <strong>Google</strong></li>
+              <li class="n"><span class="d">2024</span> — <a href="https://www.amazon.science/blog/virtual-try-all-visualizing-any-product-in-any-personal-setting">Virtual Try-All</a>: <a href="https://www.amazon.science/blog/the-10-most-viewed-blog-posts-of-2024">top-10</a> Science blog</li>
+              <li class="n"><span class="d">Jun 2024</span> — co-organizer, <a href="https://evgenfm.github.io/">EvGenFM</a> at <strong>CVPR</strong></li>
+              <li class="n"><span class="d">2023</span> — <a href="https://arxiv.org/abs/2306.11207">Quilt-1M</a> at <strong>NeurIPS 2023</strong> <span class="badge"><svg class="aw" width="9" height="12" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-award"/></svg> Oral</span></li>
+            </ul>
+          </section>
+
+
+          <section class="blk" aria-labelledby="exp-h">
+            <h2 class="rail-h" id="exp-h">experience</h2>
+            <ul class="stack">
+              <li class="r"><span class="d">Sep 2026–present</span> <span>Senior Applied Scientist, <strong>Amazon</strong></span></li>
+              <li class="r"><span class="d">Dec 2024–Sep 2026</span> <span>Applied Scientist, <strong>Amazon</strong></span></li>
+              <li class="r"><span class="d">Jun–Dec 2024</span> <span>Research Scientist Intern, <strong>Google</strong></span></li>
+              <li class="r"><span class="d">Summers 2020–2023</span> <span>Applied Scientist Intern, <strong>Amazon</strong></span></li>
+              <li class="r"><span class="d">2019–2024</span> <span>PhD, Electrical &amp; Computer Engineering, <strong>University of Washington</strong></span></li>
+              <li class="r"><span class="d">2016–2019</span> <span>Machine Learning Engineer, <a href="https://www.stm.com.tr/en"><strong>STM</strong></a></span></li>
+              <li class="r"><span class="d">Summers 2013–2014</span> <span>Research Intern, <a href="https://uzay.tubitak.gov.tr/en"><strong>TÜBİTAK Space Technologies Research Institute</strong></a></span></li>
+              <li class="r"><span class="d">2011–2017</span> <span>BSc &amp; MSc, Electrical &amp; Computer Engineering, <a href="https://www.etu.edu.tr/en"><strong>TOBB ETU</strong></a></span></li>
+            </ul>
+          </section>
+
+          <section class="blk" aria-labelledby="awards-h">
+            <h2 class="rail-h" id="awards-h">awards &amp; patents</h2>
+            <ul class="stack">
+              <li class="r"><span class="d">2026</span> <span>ECCV 2026 <span class="badge">Oral</span>: When Rubrics Fail</span></li>
+              <li class="r"><span class="d">2026</span> <span><a href="https://patents.google.com/patent/US12718426B1/en">U.S. Patent 12,718,426</a>: Interactive diffusion-based image generation</span></li>
+              <li class="r"><span class="d">2026</span> <span><a href="https://patents.google.com/patent/US12664701B1/en">U.S. Patent 12,664,701</a>: Few-shot item inpainting in input images</span></li>
+              <li class="r"><span class="d">2024</span> <span><a href="https://patents.google.com/patent/US12141236B1/en">U.S. Patent 12,141,236</a>: Vision-and-language model training (cited by a patent of Kaiming He, Ross Girshick and Piotr Dollár)</span></li>
+              <li class="r"><span class="d">2024</span> <span><a href="https://www.washington.edu/populationhealth/2024/06/18/initiative-announces-awardees-of-ai-focused-population-health-pilot-projects/">UW Population Health AI Pilot Grant</a> ($100K)</span></li>
+              <li class="r"><span class="d">2023</span> <span>NeurIPS 2023 <span class="badge">Oral</span>: Quilt-1M</span></li>
+              <li class="r"><span class="d">2023</span> <span><a href="https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/">Microsoft Accelerate Foundation Models Research</a> grant ($20K)</span></li>
+              <li class="r"><span class="d">2021</span> <span><a href="https://gibhs.psychiatry.uw.edu/">Garvey Institute for Brain Health Solutions</a> Award ($100K)</span></li>
+              <li class="r"><span class="d">2019</span> <span><a href="https://us.fulbrightonline.org/">Fulbright Fellowship</a></span></li>
+            </ul>
+          </section>
+
+          <section class="blk" aria-labelledby="teaching-h">
+            <h2 class="rail-h" id="teaching-h">teaching</h2>
+            <ul>
+              <li class="r"><span class="d">26wi</span> Invited lectures on diffusion models <span class="d">(UW)</span></li>
+              <li class="r"><span class="d">25sp</span> Invited lecture on self-supervised learning <span class="d">(UW)</span></li>
+              <li class="r"><span class="d">24sp</span> <a href="https://courses.cs.washington.edu/courses/cse576/24sp/">CSE 576</a> Computer Vision <span class="d">(TA)</span></li>
+              <li class="r"><span class="d">24wi</span> <a href="https://courses.cs.washington.edu/courses/cse455/24wi/">CSE 455</a> Computer Vision <span class="d">(TA)</span></li>
+              <li class="r"><span class="d">23au</span> <a href="https://courses.cs.washington.edu/courses/cse473/23au/">CSE 473</a> Intro to AI <span class="d">(TA)</span></li>
+              <li class="r"><span class="d">23sp</span> <a href="https://courses.cs.washington.edu/courses/cse576/23sp/">CSE 576</a> Computer Vision <span class="d">(TA)</span></li>
+              <li class="r"><span class="d">23wi</span> <a href="https://courses.cs.washington.edu/courses/cse473/23wi/">CSE 473</a> Intro to AI <span class="d">(TA)</span></li>
+            </ul>
+          </section>
+
+          <section class="blk" aria-labelledby="service-h">
+            <h2 class="rail-h" id="service-h">service</h2>
+            <ul>
+              <li class="r"><span class="d">Lead organizer</span> <a href="https://evgenfm2026.github.io/">EvGenFM Workshop</a> @ CVPR 2026</li>
+              <li class="r"><span class="d">Co-organizer</span> <a href="https://evgenfm.github.io/">EvGenFM Workshop</a> @ CVPR 2024</li>
+              <li class="r"><span class="d">Reviewer</span> NeurIPS · CVPR · ICCV · ECCV · ICML · IEEE Transactions</li>
+            </ul>
+          </section>
+        </aside>
       </div>
-      <p><strong>Summary:</strong> Diagnosing diseases through histopathology whole slide images (WSIs) is fundamental in modern pathology but is challenged by the gigapixel scale and complexity of WSIs. PathFinder is a multi-modal, multi-agent framework that emulates the decision-making process of expert pathologists by integrating four AI agents: Triage, Navigation, Description, and Diagnosis. The Triage Agent distinguishes benign versus risky WSIs, then the Navigation and Description Agents collaboratively identify significant regions, provide importance maps, and generate natural language descriptions of relevant patches. Finally, the Diagnosis Agent synthesizes these findings into a comprehensive diagnosis. PathFinder outperforms state-of-the-art methods in skin melanoma diagnosis by 8% while offering inherent explainability, with pathologist evaluations finding that the descriptions it generates are on par with GPT-4. Remarkably, PathFinder is also the first AI system to surpass the average performance of pathologists on this task by 9%, setting a new standard for accurate and interpretable AI-assisted diagnostics in pathology.</p>
-    </td>
-  </tr>
-
-  <!-- MedicalNarratives -->
-  <tr>
-    <td style="padding:20px;width:25%;vertical-align:middle">
-      <img src="images/mednarratives.png" alt="mednarratives" width="220" height="160">
-    </td>
-    <td width="75%" valign="middle">
-      <a href="https://arxiv.org/pdf/2501.04184">
-        <papertitle>MedicalNarratives: Connecting Medical Vision and Language with Localized Narratives</papertitle>
-      </a>
-      <br>
-      <strong>Wisdom O. Ikezogwo*, Kevin Zhang*, Mehmet Saygin Seyfioglu, Fatemeh Ghezloo, Ranjay Krishna, Linda Shapiro</strong>
-      <br>
-      <em>Neurips</em> 2025
-      <div>
-        <strong><a href="#" target="_blank" onclick="event.preventDefault()">[Code Coming Soon]</a></strong>
-        &nbsp;
-        <strong><a href="https://medical-narratives.github.io/#" target="_blank">[Website]</a></strong>
-      </div>
-      <p><strong>Summary:</strong> We propose MedicalNarratives, a dataset curated from medical pedagogical videos, inspired by Localized Narratives. It synchronizes instructors’ speech and mouse movements to create multimodal data for both semantic and dense objectives in medical AI tasks. MedicalNarratives contains 4.7M image-text pairs, with 1M having trace-level or bounding-box-level annotations. Trained with these data, our GenMedCLIP achieves state-of-the-art performance on medical imaging benchmarks spanning 12 domains, enabling integrated semantic and dense objectives without relying on separately trained models.</p>
-    </td>
-  </tr>
 
 
+    </main>
 
+    <footer class="foot">© 2026 Mehmet Saygın Seyfioğlu · design adapted from <a href="https://wisdomikezogwo.github.io/">Wisdom Ikezogwo</a>’s site</footer>
 
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/dtc_figure.png" alt="clean-usnob" width="160" height="160">
-            </td>
-            <td width="75%" valign="middle">
-              <a href="https://arxiv.org/abs/2401.13795">
-                <papertitle>Diffuse to Choose: Enriching Image Conditioned Inpainting in Latent Diffusion Models for Virtual Try-All.</papertitle>
-              </a>
-              <br>
-              <strong>Mehmet Saygin Seyfioglu</strong>, 
-                 K. Bouyarmane, S. Kumar, A. Tavanaei and I. Tutar
-              <br>
-              <em>PrePrint</em> January 2024.
-                        
-<div>
-    <strong>
-        <a href="https://github.com/aldraus/diffuse2choose" target="_blank" onclick="event.preventDefault()">[Code Coming Soon]</a>
-    </strong>
-    &nbsp;
-    <strong>
-        <a href="https://diffuse2choose.github.io/" target="_blank">[Website]</a>
-    </strong>
-</div>
-
-                <p><strong>Summary:</strong> In e-commerce, a common challenge faced during virtual try-ons with zero-shot, image-conditioned inpainting models is their inability to preserve the fine-grained details of products. While frameworks like DreamPaint offer better quality, they rely on few-shot fine-tuning for each individual product, which is too costly. In this work, we introduce Diffuse2Choose, which enables any e-commerce product to be virtually placed in any user setting by preserving the product's fine-grained details in a zero-shot setting. It works by stitching the reference product directly into the source image to approximate its pixel-level appearance. A secondary UNet encoder then processes this collage, generating pixel-level signals. These signals are then modulated to the main UNet decoder through affine transformations using a FILM layer, ensuring high fidelity in detail preservation. In comparative evaluations, Diffuse2Choose outperforms both few-shot personalization models like DreamPaint and zero-shot inpainting models like Paint by Example, demonstrating superior results in both public virtual try-on datasets and in-house virtual try-all datasets. </p>
-            </td>
-          </tr>
-
-
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/quilt_llama_figure.png" alt="clean-usnob" width="160" height="160">
-            </td>
-            <td width="75%" valign="middle">
-              <a href="https://arxiv.org/abs/2312.04746">
-                <papertitle>Quilt-LLaVA: Visual Instruction Tuning by Extracting Localized Narratives from Open-Source Histopathology Videos.</papertitle>
-              </a>
-              <br>
-              <strong>Mehmet Saygin Seyfioglu*</strong>, 
-                 W. O. Ikezogwo*, F. Ghezloo*, R. Krishna and L. Shapiro
-              <br>
-              <em>CVPR</em> 2024.
-                        
-<div>
-    <strong>
-        <a href="https://github.com/aldraus/quilt-llava" target="_blank">[Code]</a>
-    </strong>
-    &nbsp;
-    <strong>
-        <a href="https://quilt-llava.github.io/" target="_blank">[Website]</a>
-    </strong>
-</div>
-
-
-
-                <p><strong>Summary:</strong> We introduce Quilt-Instruct, a dataset with over 107,000 histopathology-specific instructional question/answer pairs, which we compiled from educational histopathology videos on YouTube, capturing narrators' cursor movements for spatial localization of captions. We distill key facts and diagnoses from the broader video content, leveraging these in GPT-4 prompts for contextually anchored, extrapolative reasoning, which helps minimize hallucinations when generating instruction tuning dataset. Quilt-Instruct led to the development of Quilt-LLaVA, a multi modal chatbot that excels in diagnostic reasoning and spatial awareness by reasoning beyond single image patches. Quilt-LLaVA shows a significant improvement over SOTA by over 10% on relative GPT-4 score and 4% and 9% on open and closed set VQA tasks.</p>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/quilt1m.png" alt="clean-usnob" width="220" height="160">
-            </td>
-            <td width="75%" valign="middle">
-              <a href="https://arxiv.org/abs/2306.11207">
-                <papertitle>Quilt-1M: One Million Image-Text Pairs for Histopathology.</papertitle>
-              </a>
-              <br>
-              <strong>Mehmet Saygin Seyfioglu*</strong>, 
-                 W. O. Ikezogwo*, F. Ghezloo*, D. Geva, F. S. Mohammed, P. K. Anand, R. Krishna and L. Shapiro
-              <br>
-              <em>NeurIPS ORAL</em> 2023.
-              <div>
-                <strong>
-                    <a href="https://github.com/wisdomikezogwo/quilt1m" target="_blank">[Code]</a>
-                </strong>
-                &nbsp;
-                <strong>
-                    <a href="https://quilt1m.github.io/" target="_blank">[Website]</a>
-                </strong>
-              </div>
-              <p>
-                <strong>Summary:</strong>
-                We introduce Quilt-1M, the largest to date vision-language dataset created to aid representation learning in histopathology, utilizing various resources including YouTube. The dataset, assembled using a blend of handcrafted models and tools like large language models and automatic speech recognition, expands upon existing datasets by integrating additional data from sources like Twitter and research papers. A pre-trained CLIP model fine-tuned with Quilt-1M significantly outperforms state-of-the-art models for classifying histopathology images across 13 benchmarks spanning 8 sub-pathologies.
-              </p>
-            </td>
-          </tr>
-
-
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/dreampaint.png" alt="clean-usnob" width="220" height="160">
-            </td>
-            <td width="75%" valign="middle">
-              <a href="https://arxiv.org/abs/2305.01257">
-                <papertitle>DreamPaint: Few-Shot Inpainting of E-Commerce Items for Virtual Try-On without 3D Modeling.</papertitle>
-              </a>
-              <br>
-              <strong>Mehmet Saygin Seyfioglu</strong>, K. Bouyarmane, S. Kumar, A. Tavanaei and I. B. Tutar
-              <br>
-              <em>PrePrint</em> May 2023.
-                <p><strong>Summary:</strong> DreamPaint is a framework for inpainting of e-commerce products onto user-provided context images, using only 2D images from product catalogs and user context. It utilizes few-shot fine-tuning of pre-trained diffusion models, allowing for accurate placement of products in images, preserving both product and context characteristics. DreamPaint outperforms state of the art inpainting modules in both subjective human studies and quantitative metrics, showcasing its potential for virtual try-ons in e-commerce.</p>
-
-            </td>
-          </tr> 
-
-
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/mmae2.png" alt="clean-usnob" width="220" height="160">
-            </td>
-            <td width="75%" valign="middle">
-              <a href="https://arxiv.org/pdf/2209.01534">
-                <papertitle>Multi-modal Masked Autoencoders Learn Compositional Histopathological Representations.</papertitle>
-              </a>
-              <br>
-              <strong>Mehmet Saygin Seyfioglu*</strong>, W.O. Ikezogwo*, and L. Shapiro
-              <br>
-              <em>Extended abstract: Machine Learning for Health (ML4H), </em> Dec 2022.
-              <div>
-                <strong><a href="https://github.com/wisdomikezogwo/MMAE_Pathology" target="_blank">[Code]</a></strong>
-              </div>
-              <p><strong>Summary:</strong> We propose the use of Multi-modal Masked Autoencoders (MMAE) in histopathology for self-supervised learning (SSL) on whole slide images. MMAE, utilizing specific compositionality of Hematoxylin & Eosin stained WSIs, shows superior performance over other state-of-the-art SSL techniques and supervised baselines in an eight-class tissue phenotyping task.</p>
-            </td>
-          </tr>
-
-
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/bar.png" alt="clean-usnob" width="220" height="160">
-            </td>
-            <td width="75%" valign="middle">
-              <a href="https://arxiv.org/abs/2207.04574">
-                <papertitle>Brain-Aware Replacements for Supervised Contrastive Learning in Detection of Alzheimer’s Disease.</papertitle>
-              </a>
-              <br>
-              <strong>Mehmet Saygin Seyfioglu</strong>, Z. Liu, P. Kamath, S. Gangolli, S. Wang, T. Grabowski, and
-              L. Shapiro
-              <br>
-              <em>MICCAI (Medical Image Computing and Computer-Assisted Intervention)</em>, 2022.
-              <div>
-                <strong><a href="https://drive.google.com/file/d/1rq7X-CMKfhevvApn5WxcYynOkBcpndSs/view" target="_blank">Talk</a></strong>
-              </div>
-              <p><strong>Summary:</strong> We introduce a novel framework for Alzheimer's disease detection using brain MRIs. We utilize a data augmentation method called Brain-Aware Replacements (BAR) to generate synthetic samples. Then we trained a soft-label-capable supervised contrastive loss which aims to learn the relative similarity of representations. Through fine-tuning, the model pre-trained with this framework exhibits superior performance in the Alzheimer's disease detection task, outperforming other training approaches.</p>
-            </td>
-          </tr>
-
-
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/mlim.png" alt="clean-usnob" width="220" height="160">
-            </td>
-            <td width="75%" valign="middle">
-              <a href="https://arxiv.org/abs/2109.12178">
-                <papertitle>MLIM: Vision-and-Language Model Pre-training with Masked Language and Image Modeling.</papertitle>
-              </a>
-              <br>
-              <strong>Mehmet Saygin Seyfioglu*</strong>, T. Arici*, T. Neiman, Y. Xu, S. Tran, T. Cilimbi, B. Zeng, and I. B. Tutar
-              <br>
-              <em>Preprint</em> September 2021.
-             <p><strong>Summary:</strong> We introduce Masked Language and Image Modeling for enhancing Vision-and-Language Pre-training by merging Masked Language Modeling (MLM) and reconstruction (Recon) losses. We also propose Modality Aware Masking (MAM) which aims to boost cross-modality interaction and separately gauge text and image reconstruction quality. By coupling MLM + Recon tasks with MAM, we exhibit a simplified VLP methodology, demonstrating improved performance on downstream tasks within a proprietary e-commerce multi-modal dataset​.</p>
-            </td>
-          </tr>
-
-
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/leveraging.png" alt="clean-usnob" width="220" height="160">
-            </td>
-            <td width="75%" valign="middle">
-              <a href="https://www.beibinli.com/docs/publications/icpr_glioma_2020.pdf">
-                <papertitle>Leveraging Unlabeled Data for Glioma Molecular Subtype and Survival Prediction.</papertitle>
-              </a>
-              <br>
-              N. Nuechterlein, B. Li, <strong>Mehmet Saygin Seyfioglu</strong>, M. S. Seyfioğlu, S. Mehta, P. J. Cimino, and L. Shapiro
-              <br>
-              <em>ICPR</em> May 2020.
-             <p><strong>Summary:</strong> We address radio-genomic challenges in glioma subtype and survival prediction by utilizing multi-task learning (MTL) to leverage unlabeled MR data and combine it with genomic data. Our MTL model significantly surpasses comparable models trained only on labeled MR data for glioma subtype prediction tasks. We also demonstrate that our model's embeddings enhance survival predictions beyond using MR or somatic copy number alteration data alone. Our methodology showcases the potential of MTL in harnessing multimodal data for improved glioma characterization and survival prediction.</p>
-            </td>
-          </tr>
-
-          
-
-
-        </tbody></table>
-
-
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-    <tr>
-        <td style="padding:20px;width:100%;vertical-align:middle">
-            <p>
-                I have some publications from my earlier work. Please see my <a href="https://scholar.google.com.tr/citations?user=65TuoYUAAAAJ&hl=en">Google Scholar</a> page to see them.
-            </p>
-        </td>
-    </tr>
-        </tbody></table>
-
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
-          <tr>
-            <td>
-              <heading>Teaching</heading>
-            </td>
-          </tr>
-        </tbody></table>
-        <table width="100%" align="center" border="0" cellpadding="20"><tbody>
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src="images/gates_center.png" alt="cs188" width="160" height="160">
-            </td>
-            <td width="75%" valign="center">
-              <a href="https://courses.cs.washington.edu/courses/cse576/23sp/">{TA} CSE 576:  Computer Vision, Spring 2023.</a>
-              <p></p><a href="https://courses.cs.washington.edu/courses/cse473/23wi/">{TA} CSE 473:  Introduction to Artificial Intelligence, Winter/Fall 2023.</a>
-              <br>
-            </td>
-          </tr>
-        </tbody></table>
-
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-            <td style="padding:0px">
-              <br>
-              <p style="text-align:right;font-size:small;">
-                <br>
-                <a href="https://people.eecs.berkeley.edu/~barron/">Website credits: Jon Barron</a>
-              </p>
-            </td>
-          </tr>
-        </tbody></table>
-      </td>
-    </tr>
-  </tbody></table>
+  </div>
 </body>
 </html>

@@ -38,6 +38,7 @@ Dockerfile text eol=lf
 *.exe binary
 *.data binary
 *.ttf binary
+*.woff2 binary
 *.eof binary
 *.eot binary
 *.swf binary
