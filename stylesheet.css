@@ -264,6 +264,7 @@ hr.rule { border: none; border-top: 1px dashed var(--line); margin: 8px 0 4px; }
 .traj-map .act { fill: none; stroke: var(--acc); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .traj-map .dot { fill: var(--acc); }
 .traj-map .halo { fill: var(--acc); opacity: .18; }
+.traj-map image { cursor: pointer; }
 .traj-map .ring { fill: none; stroke: var(--line); stroke-width: 1.5; transition: stroke .3s; }
 .traj-map .ring.hit { stroke: var(--acc); stroke-width: 2; }
 .traj-map text { font: 500 8.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--dim); }

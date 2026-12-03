@@ -123,7 +123,7 @@
   if (win.DiffusionAvatar) return;
 
   /* ------------------------------------------------------------ constants -- */
-  const VERSION = '4.0.0';
+  const VERSION = '4.1.0';
   const T = 1000;               // diffusion timesteps
   const COS_S = 0.008;          // cosine-schedule offset s
   const MAX_SIDE = 420;         // cap on the internal render size (device px per side)
@@ -552,6 +552,7 @@
       this.engaged = false;         // between dz:start and dz:settle
       this.revealed = !this.autoplay || this.frozen;
       this.pendingSample = false;
+      this.requested = -1;            // image a click asked for (sampleTo); -1 = any
       this.interactive = false;
       this.inView = !('IntersectionObserver' in win);
       this.revealable = this.inView;
@@ -631,7 +632,12 @@
         if (le) {
           ctl.classList.add('dz-has-land');
           byLand.set(le, this);
-          le.addEventListener('click', (e) => this.guard(() => { if (this.landState === 'ready' && !(e && e.button)) this.sample(); }));
+          le.title = 'Click a photo to generate it';
+          le.addEventListener('click', (e) => this.guard(() => {
+            if (this.landState !== 'ready' || (e && e.button)) return;
+            const k = this.land ? this.land.hitBillboard(e) : -1;   // the billboard under the pointer, if any
+            if (k >= 0 && this.model) this.sampleTo(this.model.img[k]); else this.sample();
+          }));
         }
       }
       observe(this);
@@ -1416,15 +1422,19 @@
       this.keepPrev(xf ? XF_MS : HANDOVER_MS);   // the landscape eases back to t = T (it then follows the run's t)
       this.captureFrom(dur);
       if (reason !== 'reveal' && !xf) this.newNoise();   // the first reveal continues the placeholder's noise
+      const req = reason === 'sample' ? this.requested : -1;   // a click on a photo asks for that photo
+      this.requested = -1;
       if (this.sampler) {
-        // the loop never shows one image more than MAX_STREAK times in a row (presses stay unconditioned)
-        const avoid = reason === 'auto' && this.streak >= MAX_STREAK ? this.lastDest : -1;
-        this.plan(reason === 'reveal' ? 0 : -1, avoid);
+        // the loop never shows one image more than MAX_STREAK times in a row (plain presses stay unconditioned);
+        // a requested photo is reached by rejection-sampling x_T until its trajectory ends in that photo's well
+        const avoid = req < 0 && reason === 'auto' && this.streak >= MAX_STREAK ? this.lastDest : -1;
+        this.plan(reason === 'reveal' ? 0 : req, avoid);
         this.streak = this.dest === this.lastDest ? this.streak + 1 : 1;
         this.lastDest = this.dest;
         this.want = this.dest;
         this.takeDest();
       }
+      else if (reason === 'sample' && req >= 0) this.pickImage(req);
       else if (reason === 'sample' || reason === 'auto') this.pickNext();
       else { this.want = -1; this.target = 0; }
       this.running = true;
@@ -1471,6 +1481,19 @@
       let j = i;
       for (let k = 0; k < n; k++) { j = (j + 1) % n; if (list[j].state !== 'failed') return j; }
       return 0;
+    }
+
+    /** Without a landscape: like pickNext(), but the run flows into image i. */
+    pickImage(i) {
+      const list = this.images, n = list.length;
+      this.want = -1;
+      if (n < 2 || !(i >= 0 && i < n)) { this.target = 0; return; }
+      if (!this.extrasAsked) {
+        this.extrasAsked = true;
+        for (let j = 1; j < n; j++) this.loadExtra(list[j]);
+      }
+      this.want = i;
+      this.takeWanted();
     }
 
     /** Without a landscape, "sample" takes the next image of the cycle (v3); the run holds at t = T while it loads. */
@@ -1571,6 +1594,14 @@
       if (reducedMotion()) { this.settleNow(); return; }
       if (!this.revealable || doc.hidden) return;
       this.startRun('reveal');
+    }
+
+    /** Like sample(), but the run must end in image i (0 = data-src, then data-srcs in order). */
+    sampleTo(i) {
+      if (this.frozen || this.mode === 'failed') return;
+      const n = this.images ? this.images.length : 1;
+      this.requested = (Number.isInteger(i) && i >= 0 && i < n) ? i : -1;
+      this.sample();
     }
 
     sample() {
@@ -1890,6 +1921,8 @@
           land.maxMs = Math.round(s.maxMs * 100) / 100; land.lastMs = Math.round(s.lastMs * 100) / 100;
           land.colors = [L.ink, L.acc, L.ring, L.stem];
           land.emph = r3(L.lastEm);
+          // billboard centres in CSS px from the canvas's top-left corner (for tests that click a photo)
+          land.billboards = M ? L.bx.slice(0, M.K).map((x, k) => [r3(x / L.dpr), r3(L.by[k] / L.dpr)]) : [];
         }
       }
       return {
@@ -2297,6 +2330,23 @@
       ctx.globalAlpha = 1;
     }
 
+    /** Index k of the billboard under a pointer event, or -1 (bx/by are canvas device px). */
+    hitBillboard(e) {
+      const cv = this.cv;
+      if (!cv || !e || !this.bx || !this.bx.length) return -1;
+      const r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return -1;
+      const x = (e.clientX - r.left) * (cv.width / r.width), y = (e.clientY - r.top) * (cv.height / r.height);
+      const rad = (this.ts / 2 * 1.25 + 6) * this.dpr;   // the largest billboard (lit) plus a little slack
+      const M = this.av.model, K = M ? Math.min(M.K, this.bx.length) : 0;
+      let best = -1, bestD = Infinity;
+      for (let k = 0; k < K; k++) {
+        const dx = this.bx[k] - x, dy = this.by[k] - y, dd = dx * dx + dy * dy;
+        if (dd <= rad * rad && dd < bestD) { bestD = dd; best = k; }
+      }
+      return best;
+    }
+
     /** Image i over its well: e = how lit (destination), dim = how much a committed other destination dims it. */
     billboard(k, i, e, dim) {
       const ctx = this.ctx, d = this.dpr, x = this.bx[k], y = this.by[k];
@@ -2450,6 +2500,12 @@
   }
 
   /** Set the timestep at once, like the slider (t is parsed as a number and clamped to 0..1000). */
+  /** Sample again, but end in image i (0 = data-src, then data-srcs in order); any other i samples at random. */
+  function sampleTo(el, i) {
+    const a = el && byEl.get(el);
+    if (a) a.guard(() => a.sampleTo(Number(i)));
+  }
+
   function setT(el, t) {
     const a = el && byEl.get(el);
     const v = Number(t);
@@ -2462,7 +2518,7 @@
   }
 
   win.DiffusionAvatar = Object.freeze({
-    version: VERSION, T: T, init: init, sample: sample, replay: sample, setT: setT, inspect: inspect, abar: abar,
+    version: VERSION, T: T, init: init, sample: sample, sampleTo: sampleTo, replay: sample, setT: setT, inspect: inspect, abar: abar,
   });
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', () => init(doc), { once: true });

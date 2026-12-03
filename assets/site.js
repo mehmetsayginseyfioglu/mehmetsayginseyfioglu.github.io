@@ -275,13 +275,26 @@
   // Drag along the path to scrub t: the nearest point on the current path sets the (hidden) slider.
   if (slider && svg.getScreenCTM) {
     var dragging = false;
-    function scrubTo(ev) {
-      if (!samples.length) return;
+    function toSvg(ev) {
       var m = svg.getScreenCTM();
-      if (!m) return;
+      if (!m) return null;
       var pt = svg.createSVGPoint();
       pt.x = ev.clientX; pt.y = ev.clientY;
-      var p = pt.matrixTransform(m.inverse()), best = 0, bd = Infinity;
+      return pt.matrixTransform(m.inverse());
+    }
+    // a press on one of the two photos asks the avatar to generate that photo
+    function photoAt(p) {
+      for (var k = 0; k < TOP.length; k++) {
+        var dx = TOP[k][0] - p.x, dy = TOP[k][1] - p.y;
+        if (dx * dx + dy * dy <= (R + 3) * (R + 3)) return k;
+      }
+      return -1;
+    }
+    function scrubTo(ev) {
+      if (!samples.length) return;
+      var p = toSvg(ev);
+      if (!p) return;
+      var best = 0, bd = Infinity;
       for (var i = 0; i < samples.length; i++) {
         var dx = samples[i][0] - p.x, dy = samples[i][1] - p.y, dd = dx * dx + dy * dy;
         if (dd < bd) { bd = dd; best = i; }
@@ -290,6 +303,8 @@
       slider.dispatchEvent(new Event('input', { bubbles: true }));
     }
     svg.addEventListener('pointerdown', function (ev) {
+      var p = toSvg(ev), k = p ? photoAt(p) : -1, api = window.DiffusionAvatar;
+      if (k >= 0 && api && typeof api.sampleTo === 'function') { api.sampleTo(avatar, k); ev.preventDefault(); return; }
       dragging = true;
       if (svg.setPointerCapture) svg.setPointerCapture(ev.pointerId);
       scrubTo(ev);
